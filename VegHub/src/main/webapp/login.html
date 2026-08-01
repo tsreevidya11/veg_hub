@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VegHub - Login</title>
+
+<link rel="stylesheet" href="css/login.css">
+<style>
+  .msg {
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+  }
+  .msg-error {
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+  }
+  .msg-success {
+    background-color: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>VegHub Login</h1>
+
+<div id="message-box" class="msg"></div>
+
+<form action="login" method="post">
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter Email" required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter Password" required>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="register">
+Don't have an account?
+<a href="register.html">Register</a>
+</div>
+
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    const registered = params.get('registered');
+    const logout = params.get('logout');
+    const msgBox = document.getElementById('message-box');
+
+    if (error === 'invalid_credentials') {
+      msgBox.textContent = 'Invalid Email or Password';
+      msgBox.className = 'msg msg-error';
+      msgBox.style.display = 'block';
+    } else if (error === 'missing_credentials') {
+      msgBox.textContent = 'Please fill in all fields';
+      msgBox.className = 'msg msg-error';
+      msgBox.style.display = 'block';
+    } else if (registered === 'true') {
+      msgBox.textContent = 'Registration successful! Please login';
+      msgBox.className = 'msg msg-success';
+      msgBox.style.display = 'block';
+    } else if (logout === 'true') {
+      msgBox.textContent = 'Logged out successfully';
+      msgBox.className = 'msg msg-success';
+      msgBox.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>

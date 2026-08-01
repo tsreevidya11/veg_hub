@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VegHub - Register</title>
+
+<link rel="stylesheet" href="css/register.css">
+<style>
+  .msg {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-align: center;
+    display: none;
+    background-color: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+  }
+</style>
+</head>
+<body>
+
+<div class="register-box">
+
+<h1>Create Account</h1>
+
+<div id="message-box" class="msg"></div>
+
+<form action="register" method="post">
+
+<div class="input-group">
+<label for="username">Full Name</label>
+<input type="text" id="username" name="username" placeholder="Enter Full Name" required>
+</div>
+
+<div class="input-group">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" placeholder="Enter Email" required>
+</div>
+
+<div class="input-group">
+<label for="phone">Phone Number</label>
+<input type="tel" id="phone" name="phone" placeholder="Enter Phone Number">
+</div>
+
+<div class="input-group">
+<label for="address">Address</label>
+<textarea id="address" name="address" rows="3" placeholder="Enter Address" required></textarea>
+</div>
+
+<div class="input-group">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" placeholder="Create Password" required>
+</div>
+
+<div class="input-group">
+<label for="confirmPassword">Confirm Password</label>
+<input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required>
+</div>
+
+<button type="submit">Register</button>
+
+</form>
+
+<div class="login">
+Already have an account?
+<a href="login.html">Login</a>
+</div>
+
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+    const msgBox = document.getElementById('message-box');
+
+    if (error === 'password_mismatch') {
+      msgBox.textContent = 'Passwords do not match';
+      msgBox.style.display = 'block';
+    } else if (error === 'email_exists') {
+      msgBox.textContent = 'Email is already registered';
+      msgBox.style.display = 'block';
+    } else if (error === 'invalid_input') {
+      msgBox.textContent = 'Please fill in all required fields';
+      msgBox.style.display = 'block';
+    } else if (error === 'registration_failed') {
+      msgBox.textContent = 'Registration failed, please try again';
+      msgBox.style.display = 'block';
+    }
+  });
+</script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
